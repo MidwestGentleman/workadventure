@@ -1,7 +1,102 @@
-# Contributing to WorkAdventure
+# Contributing to WorkAdventure (Maestro Fork)
+
+> **Note:** This is a fork of WorkAdventure for the Maestro multi-agent platform. For upstream contributions, see [workadventure/workadventure](https://github.com/workadventure/workadventure).
 
 Are you looking to help on WorkAdventure? Awesome, feel welcome and read the following sections in order to know how to
 ask questions and how to work on something.
+
+## Quick Start: Local Development Setup
+
+### Prerequisites
+
+- **Docker** (v20.10+) and **Docker Compose** (v2.0+)
+- **Node.js** (v22+) and **npm** (v10+)
+- **Git**
+- 8GB+ RAM recommended
+- Linux, macOS, or Windows with WSL2
+
+### Initial Setup
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/MidwestGentleman/workadventure.git
+   cd workadventure
+   ```
+
+2. **Configure environment**
+   ```bash
+   cp .env.template .env
+   ```
+
+3. **Add local hostnames** (required for proper service routing)
+   
+   Add the following line to `/etc/hosts` (Linux/macOS) or `C:\Windows\System32\drivers\etc\hosts` (Windows):
+   
+   ```
+   127.0.0.1 oidc.workadventure.localhost redis.workadventure.localhost play.workadventure.localhost traefik.workadventure.localhost matrix.workadventure.localhost extra.workadventure.localhost icon.workadventure.localhost map-storage.workadventure.localhost uploader.workadventure.localhost maps.workadventure.localhost api.workadventure.localhost front.workadventure.localhost
+   ```
+
+4. **Start the development environment**
+   ```bash
+   docker compose up
+   ```
+   
+   **First startup takes 5-10 minutes** as it builds containers and installs dependencies.
+
+5. **Access WorkAdventure**
+   
+   Once all services are running, open your browser to:
+   - **Play:** http://play.workadventure.localhost/
+   - **Traefik Dashboard:** http://traefik.workadventure.localhost/
+   
+   **Test credentials:** Username `User1`, Password `pwd`
+
+6. **Hot reload for map development**
+   
+   Maps are located in the `maps/` directory. Changes to `.json` map files are automatically picked up when you refresh the browser.
+
+### Common Development Tasks
+
+**Run linting:**
+```bash
+docker compose exec play npm run lint
+docker compose exec back npm run lint
+```
+
+**Run tests:**
+```bash
+docker compose exec play npm test
+docker compose exec back npm test
+```
+
+**View logs for a specific service:**
+```bash
+docker compose logs -f play    # Frontend
+docker compose logs -f back    # Backend
+```
+
+**Rebuild after dependency changes:**
+```bash
+docker compose down
+docker compose up --build
+```
+
+**Stop all services:**
+```bash
+docker compose down
+```
+
+### Maestro-Specific Workflow
+
+For Maestro agent development:
+1. Maps for agent office are in `maps/hq/`
+2. Agent integration scripts in `maps/hq/scripts/`
+3. Test your changes locally before pushing
+4. CI runs automatically on pull requests
+
+### Troubleshooting
+
+See the upstream [troubleshooting guide](docs/others/troubleshooting.md) or Maestro-specific issues in [docs/maestro/](docs/maestro/).
 
 ## Contributions we are seeking
 
