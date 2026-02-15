@@ -7,7 +7,7 @@ services:
       - "7881:7881/udp" # WebRTC UDP
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.livekit.rule=Host(`livekit.workadventure.localhost`)"
+      - "traefik.http.routers.livekit.rule=Host(`livekit.workadventure.local`)"
       - "traefik.http.routers.livekit.entryPoints=web"
       - "traefik.http.services.livekit.loadbalancer.server.port=7880"
       - "traefik.udp.routers.livekit-udp.entrypoints=udp"
@@ -28,7 +28,7 @@ services:
       - "7980:7980" # Template port
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.egress.rule=Host(`egress.workadventure.localhost`)"
+      - "traefik.http.routers.egress.rule=Host(`egress.workadventure.local`)"
       - "traefik.http.routers.egress.entryPoints=web"
       - "traefik.http.services.egress.loadbalancer.server.port=8080"
     environment:
@@ -61,11 +61,11 @@ services:
     image: bitnamilegacy/minio:2025.4.22
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.minio-livekit.rule=Host(`minio-livekit.workadventure.localhost`)"
+      - "traefik.http.routers.minio-livekit.rule=Host(`minio-livekit.workadventure.local`)"
       - "traefik.http.routers.minio-livekit.entryPoints=web"
       - "traefik.http.services.minio-livekit.loadbalancer.server.port=9001"
       - "traefik.http.routers.minio-livekit.service=minio-livekit"
-      - "traefik.http.routers.cdn-livekit.rule=Host(`cdn-livekit.workadventure.localhost`)"
+      - "traefik.http.routers.cdn-livekit.rule=Host(`cdn-livekit.workadventure.local`)"
       - "traefik.http.routers.cdn-livekit.entryPoints=web"
       - "traefik.http.services.cdn-livekit.loadbalancer.server.port=9000"
       - "traefik.http.routers.cdn-livekit.service=cdn-livekit"
@@ -79,8 +79,8 @@ services:
     networks:
       default:
         aliases:
-          - "livekit.workadventure.localhost"
-          - "egress.workadventure.localhost"
+          - "livekit.workadventure.local"
+          - "egress.workadventure.local"
 
   back:
     environment:
